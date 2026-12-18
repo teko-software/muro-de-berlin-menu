@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Chakra+Petch:wght@600;700&family=Lato:wght@400;700&family=Raleway:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="estilo.css?v=1.0.3">
+<link rel="stylesheet" href="estilo.css?v=1.0.4">
 <script>
 /* animaciones siempre prendidas; con ?calma en la dirección se apagan (útil para probar) */
 if(/calma/.test(location.search))document.documentElement.classList.add('calma');else{history.scrollRestoration='manual';document.documentElement.classList.add('muro')}
@@ -22,11 +22,12 @@ if(/calma/.test(location.search))document.documentElement.classList.add('calma')
 <a class="saltar" href="#carta">Ir a la carta</a>
 <header class="cabecera">
   <a href="#inicio" class="marca"><img src="img/logo.webp" width="700" height="731" alt="El Muro de Berlín, inicio"></a>
-  <nav aria-label="Principal">
+  <nav id="menu" aria-label="Principal">
     <a href="#carta">Carta</a><a href="#patio">El patio</a><a href="#eventos">Eventos</a><a href="#reservas">Reservas</a><a href="#llegar">Cómo llegar</a>
   </nav>
   <p class="estado" id="estado"></p>
   <button class="ver-pedido" type="button" data-abrir-pedido>Tu pedido <span class="cuenta" data-cuenta hidden></span></button>
+  <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </header>
 
 <main>
@@ -42,7 +43,7 @@ if(/calma/.test(location.search))document.documentElement.classList.add('calma')
 <section class="estrella" aria-labelledby="t-desm">
   <div class="estrella-foto"><img src="img/desm-real.webp" width="600" height="1091" loading="lazy" alt="Hamburguesa desmechada con papas y una torre de cerveza en la barra"></div>
   <div class="estrella-texto aparece">
-    <h2 id="t-desm"><span class="pincel">Irresistible</span> <span>Hamburguesa</span> <span class="pincel corrido">Desmechada</span></h2>
+    <h2 id="t-desm"><span class="ante">Irresistible</span> <span>Hamburguesa</span> <span class="pincel corrido">Desmechada</span></h2>
     <p>Carne de res desmechada, bacon, doble cheddar y pepinillos en pan de papa. Pedila con papas y una torre para compartir.</p>
     <button class="boton amarillo" type="button" data-sumar="desmechada">Sumar al pedido</button>
   </div>
@@ -53,9 +54,9 @@ if(/calma/.test(location.search))document.documentElement.classList.add('calma')
     <h2>La carta</h2>
     <p>Tocá un plato para verlo de cerca o sumalo con el +, y mandá el pedido por WhatsApp. Los precios son de referencia: te confirmamos el total antes de prepararlo.</p>
   </div>
+  <label class="buscar"><span class="oculto">Buscar en la carta</span><input type="search" id="buscar" placeholder="Buscar en la carta" autocomplete="off"></label>
   <div class="barra-carta">
     <nav class="rubros" id="rubros" aria-label="Secciones de la carta"></nav>
-    <label class="buscar"><span class="oculto">Buscar en la carta</span><input type="search" id="buscar" placeholder="Buscar en la carta" autocomplete="off"></label>
   </div>
   <div id="lista"></div>
   <p class="vacio" id="vacio" hidden>No encontramos nada con ese nombre. <button type="button" id="limpiar">Ver toda la carta</button></p>
@@ -129,8 +130,6 @@ if(/calma/.test(location.search))document.documentElement.classList.add('calma')
   <p class="pie-credito">Desarrollado por <a href="https://www.instagram.com/teko.software/" target="_blank" rel="noopener">Teko Software</a></p>
 </footer>
 
-<nav class="barra-movil" aria-label="Accesos rápidos"><a href="#carta">Carta</a><a href="#reservas">Reservar</a><button type="button" data-abrir-pedido>Pedido <span class="cuenta" data-cuenta hidden></span></button></nav>
-
 <dialog id="ficha" aria-labelledby="ficha-nombre"><button type="button" id="ficha-cerrar" aria-label="Cerrar">×</button><div id="ficha-cuerpo"></div></dialog>
 
 <dialog id="pedido" aria-labelledby="t-pedido">
@@ -155,5 +154,5 @@ if(/calma/.test(location.search))document.documentElement.classList.add('calma')
   </form>
 </dialog>
 <div class="aviso" id="aviso" role="status"></div>
-<script src="menu.js?v=1.0.0"></script><script src="app.js?v=1.0.1"></script>
+<script src="menu.js?v=1.0.0"></script><script src="app.js?v=1.0.2"></script>
 </body></html>

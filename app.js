@@ -199,6 +199,14 @@ $('#f-reserva').onsubmit = e => {
   $('#afiches').innerHTML = [...futuros, ...evs.filter(e => !futuros.includes(e)).sort((a, b) => b.t - a.t)].slice(0, 3).map(e => `<figure><img src="${src(e.foto)}" alt="Afiche: ${e.titulo}, ${dia(e.t, true)}" loading="lazy"><figcaption><strong>${e.titulo}</strong>${e.detalle}, ${dia(e.t, true)}${futuros.includes(e) ? '' : '. Ya pasó'}</figcaption></figure>`).join('');
 }
 
+/* --- menú de 3 líneas (celular) --- */
+const cab = $('.cabecera'), hamb = $('.hamburguesa');
+const menu = si => { cab.classList.toggle('menu-abierto', si); hamb.setAttribute('aria-expanded', si); hamb.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú') };
+hamb.onclick = () => menu(!cab.classList.contains('menu-abierto'));
+$$('#menu a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false) });
+document.addEventListener('click', e => { if (!cab.contains(e.target)) menu(false) });
+
 /* --- títulos que suben palabra por palabra --- */
 $$('h1,.carta-titulo h2,.patio h2,.eventos h2,.reservas h2').forEach(h => {
   h.innerHTML = h.textContent.trim().split(/ /).map((p, i) => `<span class="pal"><span style="--i:${i}">${p}</span></span>`).join(' '); h.classList.add('palabras');
