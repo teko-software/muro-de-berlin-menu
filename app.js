@@ -1,6 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const raiz = document.documentElement; raiz.classList.add('js');
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quieto = raiz.classList.contains('calma'); // ?calma en la dirección apaga las animaciones
 const plata = n => '$' + n.toLocaleString('es-AR', { useGrouping: 'always' });
 const PLATOS = Object.fromEntries(CARTA.flatMap(r => r.items.map(i => [i.id, { ...i, rubro: r.nombre }])));
 const PREFIJO = { Hamburguesas: 'Hamburguesa', Pizzas: 'Pizza' };

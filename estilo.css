@@ -54,8 +54,8 @@ h1{font-size:clamp(3.1rem,7vw,6.6rem);letter-spacing:-.025em;line-height:.94}
 .muro .portada-texto>*{opacity:0;transform:translateY(28px)}
 .portada-foto video{transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}.muro .portada-foto video{transform:scale(1.12)}
 
-.estrella{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,7vw,110px);align-items:center;padding-right:var(--lado)}
-.estrella-foto{height:min(880px,96vh);overflow:hidden;clip-path:polygon(0 0,92% 0,92% 12.5%,100% 12.5%,100% 25%,90% 25%,90% 37.5%,97% 37.5%,97% 50%,88% 50%,88% 62.5%,98% 62.5%,98% 75%,91% 75%,91% 87.5%,100% 87.5%,100% 100%,0 100%)}
+.estrella{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,7vw,110px);align-items:center;padding:0 var(--lado)}
+.estrella-foto{height:min(800px,86vh);overflow:hidden;border-radius:var(--curva)}
 .estrella-foto img{width:100%;height:114%;margin-top:-7%;object-fit:cover;object-position:50% 100%}
 .estrella h2{color:var(--amarillo);font-size:clamp(2.7rem,6.3vw,5.8rem);line-height:.9}
 .estrella h2 span{display:block}.estrella h2 .pincel{font:400 1.06em/.85 var(--pincel);letter-spacing:0}.estrella h2 .corrido{padding-left:.9em;line-height:1}
@@ -195,7 +195,7 @@ html{scroll-padding-top:64px}
 .portada-foto video{inset:0 0 auto;width:100%;height:62%;-webkit-mask-image:linear-gradient(0deg,transparent,#000 34%);mask-image:linear-gradient(0deg,transparent,#000 34%);object-position:82% 50%}
 .portada-texto{max-width:none}h1{font-size:clamp(2.9rem,14.5vw,5rem);text-shadow:0 2px 22px #000}
 .portada-texto p{margin:16px 0 20px;font-size:1.05rem}.acciones .boton{flex:1 1 140px;padding-inline:8px;font-size:1.1rem;white-space:nowrap}
-.estrella{grid-template-columns:1fr;padding:0;gap:0}.estrella-foto{height:118vw;max-height:760px;clip-path:polygon(0 0,100% 0,100% 94%,78% 94%,78% 100%,55% 100%,55% 95%,34% 95%,34% 100%,16% 100%,16% 93%,0 93%)}
+.estrella{grid-template-columns:1fr;padding:0;gap:0}.estrella-foto{height:118vw;max-height:640px;margin:0 var(--lado)}
 .estrella-texto{padding:30px var(--lado) 0}.estrella h2{font-size:clamp(2.7rem,14vw,5rem)}.estrella p{margin:18px 0 24px;font-size:1.08rem}
 .rubro{padding:36px 0 14px;scroll-margin-top:110px}.rubro-titulo{flex-direction:column;gap:4px;margin-bottom:16px}.rubro-titulo p{font-size:1.65rem}
 .rubro ul{grid-template-columns:1fr 1fr;gap:12px}
@@ -214,4 +214,25 @@ html{scroll-padding-top:64px}
 .barra-movil button{background:var(--rojo)}
 .aviso{bottom:calc(76px + env(safe-area-inset-bottom));width:max-content}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* esquinas suaves: apenas redondeadas, para que siga pareciendo ladrillo.
+   Para ajustar todo junto, cambiá estos dos números (0px = cuadrado como antes). */
+:root{--curva:8px;--curva-chica:5px}
+.boton,.ver-pedido,.rubros a,.buscar input,form input:not([type=radio]),form select,form textarea,
+.cantidad button,.plato .cantidad,.pie-redes a,.aviso,.saltar,.cuenta{border-radius:var(--curva-chica)}
+.plato{border-radius:var(--curva);overflow:hidden}
+#ficha,.vuela,.afiches img{border-radius:var(--curva)}
+.pared img{border-radius:var(--curva-chica)}
+#ficha-cerrar{border-radius:0 0 0 var(--curva-chica)}
+.plato-foto small,.ficha-foto small{border-top-right-radius:var(--curva-chica)}
+.estado::before{border-radius:2px}
+fieldset label:first-of-type span{border-radius:var(--curva-chica) 0 0 var(--curva-chica)}
+fieldset label:last-of-type span{border-radius:0 var(--curva-chica) var(--curva-chica) 0}
+/* fondo de la página: pared de ladrillos oscura, como la de Eventos pero en carbón.
+   La portada queda negra (por el video) y el ladrillo aparece de a poco debajo. */
+:root{--pared:#0f0c0b} /* el color del ladrillo es el %23181312 del dibujo */
+body{background:var(--pared) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='96'%3E%3Cg fill='%23181312'%3E%3Cpath d='M2 2h116v44H2zM0 50h58v44H0zM62 50h58v44H62z'/%3E%3C/g%3E%3C/svg%3E")}
+.portada{background:#000}
+.estrella{background:linear-gradient(#000,rgb(0 0 0/0) 240px)}
+.cabecera.fija,.barra-carta,.barra-movil{background:rgb(15 12 11/.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.plato{box-shadow:0 10px 26px rgb(0 0 0/.45)}
+.calma *,.calma *::before,.calma *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
