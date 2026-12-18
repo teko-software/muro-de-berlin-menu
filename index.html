@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Muro de Berlín, resto bar en Oberá</title>
+<meta name="description" content="Hamburguesas, pizzas, tragos y cerveza en un patio al aire libre en Oberá, Misiones. Mirá la carta, armá tu pedido o reservá tu mesa por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" as="image" href="img/logo-blanco.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Chakra+Petch:wght@600;700&family=Lato:wght@400;700&family=Raleway:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css?v=1.0.0">
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){history.scrollRestoration='manual';document.documentElement.classList.add('muro')}
+</script>
+</head>
+<body>
+<a class="saltar" href="#carta">Ir a la carta</a>
+<header class="cabecera">
+  <a href="#inicio" class="marca"><img src="img/logo.webp" width="700" height="731" alt="El Muro de Berlín, inicio"></a>
+  <nav aria-label="Principal">
+    <a href="#carta">Carta</a><a href="#patio">El patio</a><a href="#eventos">Eventos</a><a href="#reservas">Reservas</a><a href="#llegar">Cómo llegar</a>
+  </nav>
+  <p class="estado" id="estado"></p>
+  <button class="ver-pedido" type="button" data-abrir-pedido>Tu pedido <span class="cuenta" data-cuenta hidden></span></button>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="portada-foto"><video id="portada-video" src="img/portada.mp4" poster="img/portada-video.webp" width="1280" height="600" muted loop playsinline preload="auto" aria-label="Dos tragos con hielo, lima y naranja sobre la barra de madera"></video></div>
+  <div class="portada-texto">
+    <h1>Esta noche, cruzá el muro</h1>
+    <p>Hamburguesas, pizzas, tragos y cerveza fría en un patio al aire libre. Te esperamos todos los días desde las&nbsp;19 en Artigas&nbsp;71, Oberá.</p>
+    <div class="acciones"><a class="boton rojo" href="#carta">Ver la carta</a><a class="boton linea" href="#reservas">Reservar mesa</a></div>
+  </div>
+</section>
+
+<section class="estrella" aria-labelledby="t-desm">
+  <div class="estrella-foto"><img src="img/desm-real.webp" width="600" height="1091" loading="lazy" alt="Hamburguesa desmechada con papas y una torre de cerveza en la barra"></div>
+  <div class="estrella-texto aparece">
+    <h2 id="t-desm"><span class="pincel">Irresistible</span> <span>Hamburguesa</span> <span class="pincel corrido">Desmechada</span></h2>
+    <p>Carne de res desmechada, bacon, doble cheddar y pepinillos en pan de papa. Pedila con papas y una torre para compartir.</p>
+    <button class="boton amarillo" type="button" data-sumar="desmechada">Sumar al pedido</button>
+  </div>
+</section>
+
+<section class="carta" id="carta">
+  <div class="carta-titulo">
+    <h2>La carta</h2>
+    <p>Tocá un plato para verlo de cerca o sumalo con el +, y mandá el pedido por WhatsApp. Los precios son de referencia: te confirmamos el total antes de prepararlo.</p>
+  </div>
+  <div class="barra-carta">
+    <nav class="rubros" id="rubros" aria-label="Secciones de la carta"></nav>
+    <label class="buscar"><span class="oculto">Buscar en la carta</span><input type="search" id="buscar" placeholder="Buscar en la carta" autocomplete="off"></label>
+  </div>
+  <div id="lista"></div>
+  <p class="vacio" id="vacio" hidden>No encontramos nada con ese nombre. <button type="button" id="limpiar">Ver toda la carta</button></p>
+</section>
+
+<section class="patio" id="patio">
+  <div class="guirnalda" aria-hidden="true"></div>
+  <div class="patio-texto aparece">
+    <h2>Del otro lado hay un patio</h2>
+    <div><p>Mesas de madera bajo las guirnaldas, barra, pantalla gigante y estufas para cuando refresca. Y cuando hay show, <a href="#eventos">la música va en vivo</a>.</p>
+    <p>En la pared dice “Aquí no entran borrachos, salen”. Avisados están.</p></div>
+  </div>
+  <div class="pared" id="pared">
+    <img src="img/mural.webp" loading="lazy" alt="Mural del bar con el logo sobre hojas verdes">
+    <img src="img/gente.webp" loading="lazy" alt="El patio lleno de noche">
+    <img src="img/mesas.webp" loading="lazy" alt="Vasos de cerveza en una mesa del patio">
+    <img src="img/calor.webp" loading="lazy" alt="Estufa de exterior y mesas junto a la pared de ladrillo">
+    <img src="img/tragos2.webp" loading="lazy" alt="Dos tragos con el mural detrás">
+    <img src="img/barra.webp" loading="lazy" alt="Barra de madera y pantalla gigante">
+    <img src="img/oscura.webp" loading="lazy" alt="Vaso con hielo sobre una mesa de madera">
+    <img src="img/mesa.webp" loading="lazy" alt="Hamburguesas, papas y una pinta vistas desde arriba">
+  </div>
+</section>
+
+<section class="eventos" id="eventos">
+  <div class="luces" aria-hidden="true"></div>
+  <div class="eventos-texto aparece">
+    <h2>Hay noches que se cantan</h2>
+    <p>Pagode, DJ y música en vivo. En las noches de show conviene reservar la mesa con tiempo.</p>
+    <p class="proxima" id="proxima"></p>
+    <div class="acciones"><a class="boton amarillo" href="#reservas">Reservar para un show</a><a class="boton linea" href="https://www.instagram.com/elmurodeberlinobera/" target="_blank" rel="noopener">Ver Instagram</a></div>
+  </div>
+  <div class="afiches" id="afiches"></div>
+</section>
+
+<section class="reservas" id="reservas">
+  <div class="reservas-texto"><img src="img/logo-blanco.webp" width="900" height="940" loading="lazy" alt=""><h2>Guardate una mesa</h2><p>Elegí día, hora y cuántos son. Se abre WhatsApp con el mensaje listo para enviar.</p></div>
+  <form id="f-reserva">
+    <label>Nombre<input name="nombre" required autocomplete="name"></label>
+    <label>Personas<input name="personas" type="number" min="1" max="60" value="4" required inputmode="numeric"></label>
+    <label>Día<input name="dia" type="date" required></label>
+    <label>Hora<select name="hora" required></select></label>
+    <button class="boton negro" type="submit">Reservar por WhatsApp</button>
+  </form>
+</section>
+
+<section class="llegar" id="llegar">
+  <div class="datos aparece">
+    <h2>Artigas&nbsp;71, Oberá</h2>
+    <dl>
+      <div><dt>Horario</dt><dd>Todos los días desde las&nbsp;19</dd></div>
+      <div><dt>Pedidos</dt><dd><a href="https://wa.me/5493755500250" target="_blank" rel="noopener">3755 500250</a></dd></div>
+      <div><dt>Reservas</dt><dd><a href="https://wa.me/5493755222929" target="_blank" rel="noopener">3755 222929</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/elmurodeberlinobera/" target="_blank" rel="noopener">@elmurodeberlinobera</a></dd></div>
+    </dl>
+    <a class="boton rojo" href="https://www.google.com/maps/search/?api=1&amp;query=El+Muro+de+Berl%C3%ADn+Ober%C3%A1+Misiones" target="_blank" rel="noopener">Abrir en Google Maps</a>
+  </div>
+  <iframe title="Mapa de El Muro de Berlín en Oberá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=El+Muro+de+Berl%C3%ADn+Ober%C3%A1+Misiones&amp;output=embed"></iframe>
+</section>
+</main>
+
+<footer class="aparece">
+  <img src="img/logo-blanco.webp" alt="El Muro de Berlín, resto bar" width="150" loading="lazy">
+  <p class="pie-frase">Aquí no entran borrachos, salen</p>
+  <nav class="pie-redes" aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/elmurodeberlinobera/" target="_blank" rel="noopener" aria-label="Instagram del bar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></a>
+    <a href="https://wa.me/5493755500250" target="_blank" rel="noopener" aria-label="WhatsApp del bar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2.2-1.1-1 1c-1.100-.5-1.900-1.300-2.400-2.400l1-1L10.800 7.500z"/></svg></a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Muro+de+Berl%C3%ADn+Ober%C3%A1+Misiones" target="_blank" rel="noopener" aria-label="Ubicación en Google Maps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a>
+  </nav>
+  <p class="pie-legal">Prohibida la venta de alcohol a menores de 18 años.</p>
+  <p class="pie-credito">Desarrollado por <a href="https://www.instagram.com/teko.software/" target="_blank" rel="noopener">Teko Software</a></p>
+</footer>
+
+<nav class="barra-movil" aria-label="Accesos rápidos"><a href="#carta">Carta</a><a href="#reservas">Reservar</a><button type="button" data-abrir-pedido>Pedido <span class="cuenta" data-cuenta hidden></span></button></nav>
+
+<dialog id="ficha" aria-labelledby="ficha-nombre"><button type="button" id="ficha-cerrar" aria-label="Cerrar">×</button><div id="ficha-cuerpo"></div></dialog>
+
+<dialog id="pedido" aria-labelledby="t-pedido">
+  <form id="f-pedido" novalidate>
+    <div class="pedido-cabeza"><h2 id="t-pedido">Tu pedido</h2><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar pedido">×</button></div>
+    <div class="pedido-cuerpo">
+      <ul id="lineas"></ul>
+      <div id="pedido-vacio" class="pedido-vacio"><p>Todavía no sumaste nada.</p><button type="button" class="boton amarillo" id="ir-carta">Elegir de la carta</button></div>
+      <div id="pedido-datos">
+        <fieldset><legend>¿Cómo lo querés?</legend>
+          <label><input type="radio" name="modo" value="Delivery" checked><span>Delivery</span></label>
+          <label><input type="radio" name="modo" value="Retiro"><span>Retiro</span></label>
+          <label><input type="radio" name="modo" value="En el bar"><span>Estoy en el bar</span></label>
+        </fieldset>
+        <label>Nombre<input name="nombre" autocomplete="name"></label>
+        <label id="campo-lugar"><span>Dirección</span><input name="lugar" autocomplete="street-address"></label>
+        <label>Aclaraciones (opcional)<textarea name="nota" rows="2" placeholder="Sin tomate, pago en efectivo…"></textarea></label>
+        <p class="error" id="error" role="alert"></p>
+      </div>
+    </div>
+    <div class="pedido-pie" id="pedido-pie"><p><span id="total-texto"></span><strong id="total"></strong></p><button class="boton rojo" type="submit">Enviar por WhatsApp</button></div>
+  </form>
+</dialog>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="menu.js?v=1.0.0"></script><script src="app.js?v=1.0.0"></script>
+</body></html>
