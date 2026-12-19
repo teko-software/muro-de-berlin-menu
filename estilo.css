@@ -240,3 +240,59 @@ body{background:var(--pared) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .cabecera.fija,.barra-carta{background:rgb(15 12 11/.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .plato{box-shadow:0 10px 26px rgb(0 0 0/.45)}
 .calma *,.calma *::before,.calma *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* ===== versión épica (19/12): portada de cine, cinta, carruseles en el celu ===== */
+/* barra roja de avance arriba de todo */
+.progreso{position:fixed;inset:0 0 auto;z-index:25;height:3px;background:var(--rojo);box-shadow:0 0 12px var(--rojo);transform-origin:0 50%;transform:scaleX(0);animation:progreso linear both;animation-timeline:scroll(root)}
+@keyframes progreso{to{transform:scaleX(1)}}
+
+/* portada: video a pantalla completa, logo grande y título centrado */
+.portada{place-items:center;text-align:center;padding:96px var(--lado) 110px}
+.portada-foto video{inset:0;width:100%;height:100%;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+.portada-foto::after{background:radial-gradient(ellipse 70% 60% at 50% 48%,rgb(0 0 0/.42),rgb(0 0 0/.82)),linear-gradient(0deg,var(--pared),rgb(0 0 0/0) 28%),linear-gradient(180deg,rgb(0 0 0/.55),rgb(0 0 0/0) 18%)}
+.portada-texto{max-width:min(1000px,100%);margin:0 auto}
+.portada-logo{width:clamp(130px,14vw,200px);margin:0 auto 22px;filter:drop-shadow(0 8px 34px rgb(0 0 0/.85))}
+h1{font-size:clamp(3.2rem,8.4vw,8.2rem);text-shadow:0 6px 44px rgb(0 0 0/.75)}
+h1 .destacada>span{color:var(--rojo);text-shadow:0 0 34px rgb(254 0 0/.45)}
+.portada-texto p{margin:24px auto 34px;max-width:34em;font-size:1.2rem}
+.acciones{justify-content:center}
+.portada-texto>:nth-child(4){transition-delay:.32s}
+.bajar{position:absolute;left:50%;bottom:58px;width:28px;height:46px;margin-left:-14px;border:2px solid rgb(255 255 255/.65);border-radius:14px}
+.bajar::before{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:#fff;animation:bajar 1.8s ease-in-out infinite}
+@keyframes bajar{0%{opacity:0;transform:none}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+.muro .bajar{opacity:0}.bajar{transition:opacity .6s .6s}
+
+/* cinta roja que corre con lo que ofrece el bar */
+.cinta-marco{position:relative;z-index:2;margin-top:-58px;padding:24px 0;overflow:hidden;pointer-events:none} /* recorta la cinta inclinada: sin scroll de costado */
+.cinta{margin:0 -20px;padding:15px 0;overflow:hidden;background:var(--rojo);transform:rotate(-1.6deg);box-shadow:0 14px 40px rgb(0 0 0/.55)}
+.cinta-pista{display:flex;align-items:center;width:max-content;animation:cinta 34s linear infinite}
+.cinta span{padding:0 22px;font:700 clamp(1.05rem,2vw,1.5rem)/1 var(--titulo);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#fff}
+.cinta i{flex:none;width:16px;height:8px;background:#000;box-shadow:0 -5px 0 -1px rgb(0 0 0/.0)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.estrella{padding-top:clamp(60px,8vw,110px)}
+
+/* tarjetas de la carta: brillo rojo al pasar el mouse */
+@media(hover:hover){.plato:hover{box-shadow:0 0 0 1px rgb(254 0 0/.55),0 18px 44px rgb(0 0 0/.6)}}
+
+@media(max-width:820px){
+.portada{padding:84px var(--lado) 100px}
+.portada-logo{width:118px;margin-bottom:16px}
+h1{font-size:clamp(2.7rem,12.5vw,4.4rem)}
+.portada-texto p{font-size:1.05rem;margin:16px auto 24px}
+.bajar{bottom:52px;width:24px;height:40px;margin-left:-12px}
+.cinta-marco{margin-top:-52px}.cinta{padding:12px 0}
+/* el patio y los afiches se deslizan con el dedo */
+.pared{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px var(--lado);background:none}
+.pared img,.pared img:nth-child(n){flex:0 0 80%;height:66vw;grid-column:auto;scroll-snap-align:center}
+.js .pared img{opacity:1;transform:none}
+.afiches{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--lado)*-1);padding:10px var(--lado) 20px}
+.afiches figure,.afiches figure:nth-child(n){display:block;flex:0 0 72%;max-width:none;rotate:none;margin-top:0;scroll-snap-align:center}
+}
+
+/* ===== un solo fondo (19/12): la misma pared de ladrillo carbón en toda la página.
+   El color queda en los detalles: luces del patio, reflectores de los shows, botones y la cinta. ===== */
+.patio,.eventos,.reservas{background:none}
+.patio,.eventos,.reservas,.llegar{border-top:1px solid #2a2321}
+.reservas-texto p{color:var(--gris);font-weight:500}
+#f-reserva label{color:#fff}
+#f-reserva input,#f-reserva select{border:1px solid #5a514d}

@@ -76,6 +76,13 @@ $('#lista').innerHTML = CARTA.map(r => `<section class="rubro" id="${r.id}" aria
     <div class="plato-foto"><img src="${src(f)}" alt="" loading="lazy">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>
     <div class="info"><h4><button type="button" data-ver="${i.id}">${i.nombre}</button></h4>${i.detalle ? `<p>${i.detalle}</p>` : ''}</div>${precio(i)}${control(i.id)}</li>` }).join('')}</ul></section>`).join('');
 
+/* --- cinta roja: los productos de la carta (salen de menu.js), en loop --- */
+{
+  const platos = CARTA.flatMap(r => r.items.map(i => `<span>${nombreLargo({ ...i, rubro: r.nombre })}</span><i></i>`));
+  const pista = $('.cinta-pista'); pista.innerHTML = platos.join('') + platos.join('');
+  pista.style.animationDuration = platos.length * 5 + 's';
+}
+
 /* --- ficha del plato --- */
 const ficha = $('#ficha');
 function verPlato(id) {
@@ -196,7 +203,7 @@ $('#f-reserva').onsubmit = e => {
   const hora = t => t.getHours() + (t.getMinutes() ? ':' + String(t.getMinutes()).padStart(2, '0') : '') + ' h';
   const prox = futuros[0];
   $('#proxima').textContent = prox ? `Próxima fecha: ${prox.titulo}, ${dia(prox.t)} a las ${hora(prox.t)}.` : 'La próxima fecha se anuncia en Instagram.';
-  $('#afiches').innerHTML = [...futuros, ...evs.filter(e => !futuros.includes(e)).sort((a, b) => b.t - a.t)].slice(0, 3).map(e => `<figure><img src="${src(e.foto)}" alt="Afiche: ${e.titulo}, ${dia(e.t, true)}" loading="lazy"><figcaption><strong>${e.titulo}</strong>${e.detalle}, ${dia(e.t, true)}${futuros.includes(e) ? '' : '. Ya pasó'}</figcaption></figure>`).join('');
+  $('#afiches').innerHTML = [...futuros, ...evs.filter(e => !futuros.includes(e)).sort((a, b) => b.t - a.t)].slice(0, 3).map(e => `<figure><img src="${src(e.foto)}" alt="Afiche: ${e.titulo}, ${dia(e.t, true)}" loading="lazy"><figcaption><strong>${e.titulo}</strong>${e.detalle}, ${dia(e.t, true)}</figcaption></figure>`).join('');
 }
 
 /* --- menú de 3 líneas (celular) --- */
@@ -209,7 +216,7 @@ document.addEventListener('click', e => { if (!cab.contains(e.target)) menu(fals
 
 /* --- títulos que suben palabra por palabra --- */
 $$('h1,.carta-titulo h2,.patio h2,.eventos h2,.reservas h2').forEach(h => {
-  h.innerHTML = h.textContent.trim().split(/ /).map((p, i) => `<span class="pal"><span style="--i:${i}">${p}</span></span>`).join(' '); h.classList.add('palabras');
+  h.innerHTML = h.textContent.trim().split(/ /).map((p, i) => `<span class="pal${h.tagName === 'H1' && /^muro/i.test(p) ? ' destacada' : ''}"><span style="--i:${i}">${p}</span></span>`).join(' '); h.classList.add('palabras');
 });
 
 /* --- profundidad al desplazar --- */
