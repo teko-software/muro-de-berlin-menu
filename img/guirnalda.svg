@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="92" viewBox="0 0 720 92">
+  <!-- guirnalda del patio: cada lamparita titila a su ritmo (SMIL, sin JS) -->
+  <defs><radialGradient id="halo"><stop offset=".15" stop-color="#fff3c0"/><stop offset=".3" stop-color="#FFDE59" stop-opacity=".75"/><stop offset="1" stop-color="#FFDE59" stop-opacity="0"/></radialGradient></defs>
+  <path d="M0 4Q180 100 360 4Q540 100 720 4" fill="none" stroke="#000" stroke-width="2.5"/>
+  <circle cx="45" cy="26" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.3;0.9;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.97s" begin="-2.46s" repeatCount="indefinite"/></circle>
+  <circle cx="45" cy="26" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.7;0.9;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.97s" begin="-2.46s" repeatCount="indefinite"/></circle>
+  <circle cx="112" cy="46" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.37;0.78;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="5.76s" begin="-5.75s" repeatCount="indefinite"/></circle>
+  <circle cx="112" cy="46" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.74;0.78;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="5.76s" begin="-5.75s" repeatCount="indefinite"/></circle>
+  <circle cx="180" cy="53" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.31;0.85;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.0s" begin="-0.58s" repeatCount="indefinite"/></circle>
+  <circle cx="180" cy="53" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.71;0.85;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.0s" begin="-0.58s" repeatCount="indefinite"/></circle>
+  <circle cx="248" cy="46" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.49;0.8;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="4.12s" begin="-3.36s" repeatCount="indefinite"/></circle>
+  <circle cx="248" cy="46" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.8;0.8;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="4.12s" begin="-3.36s" repeatCount="indefinite"/></circle>
+  <circle cx="315" cy="26" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.31;0.85;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.4s" begin="-1.18s" repeatCount="indefinite"/></circle>
+  <circle cx="315" cy="26" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.71;0.85;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.4s" begin="-1.18s" repeatCount="indefinite"/></circle>
+  <circle cx="405" cy="26" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.52;0.82;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.48s" begin="-0.52s" repeatCount="indefinite"/></circle>
+  <circle cx="405" cy="26" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.81;0.82;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.48s" begin="-0.52s" repeatCount="indefinite"/></circle>
+  <circle cx="472" cy="46" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.47;0.79;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="6.21s" begin="-6.09s" repeatCount="indefinite"/></circle>
+  <circle cx="472" cy="46" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.79;0.79;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="6.21s" begin="-6.09s" repeatCount="indefinite"/></circle>
+  <circle cx="540" cy="53" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.48;0.83;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.33s" begin="-0.82s" repeatCount="indefinite"/></circle>
+  <circle cx="540" cy="53" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.79;0.83;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.33s" begin="-0.82s" repeatCount="indefinite"/></circle>
+  <circle cx="608" cy="46" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.39;0.81;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.87s" begin="-0.07s" repeatCount="indefinite"/></circle>
+  <circle cx="608" cy="46" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.75;0.81;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.87s" begin="-0.07s" repeatCount="indefinite"/></circle>
+  <circle cx="675" cy="26" r="24" fill="url(#halo)"><animate attributeName="opacity" values="1;1;0.37;0.81;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.05s" begin="-0.76s" repeatCount="indefinite"/></circle>
+  <circle cx="675" cy="26" r="6" fill="#E5991C"><animate attributeName="opacity" values="1;1;0.74;0.81;1;1" keyTimes="0;.55;.62;.7;.78;1" dur="3.05s" begin="-0.76s" repeatCount="indefinite"/></circle>
+</svg>
