@@ -13,6 +13,7 @@ Abrí `index.html` con doble clic, o desde esta carpeta corré `python -m http.s
 Todo está en `menu.js`: platos, precios, fotos, WhatsApp, horario y eventos.
 
 - **Precio:** número entero, sin `$` ni puntos. Con `null` aparece "Consultar".
+- **Sección sin fotos:** con `compacta: true` en la sección, los platos se ven como tarjetas cortas, sin foto (se usa en bebidas y empanadas).
 - **Foto:** nombre de un archivo de `img/`, sin `.webp`. Las que empiezan con `https` son de Unsplash y se muestran como "Foto ilustrativa".
 - Después de cambiar `estilo.css`, `menu.js` o `app.js`, subí el número de `?v=` en `index.html`.
 

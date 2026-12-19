@@ -72,13 +72,13 @@ const precio = p => p.precio == null ? '<span class="precio sin">Consultar</span
 $('#rubros').innerHTML = CARTA.map(r => `<a href="#${r.id}">${r.nombre}</a>`).join('');
 $('#lista').innerHTML = CARTA.map(r => `<section class="rubro" id="${r.id}" aria-labelledby="t-${r.id}">
   <header class="rubro-titulo"><h3 id="t-${r.id}">${r.nombre}</h3><p>${r.frase || ''}</p></header>
-  <ul>${r.items.map(i => { const f = i.foto || r.foto; return `<li class="plato" data-plato="${i.id}">
-    <div class="plato-foto"><img src="${src(f)}" alt="" loading="lazy">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>
+  <ul>${r.items.map(i => { const f = i.foto || r.foto; return `<li class="plato${r.compacta ? ' corto' : ''}" data-plato="${i.id}">
+    ${r.compacta ? '' : `<div class="plato-foto"><img src="${src(f)}" alt="" loading="lazy">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>`}
     <div class="info"><h4><button type="button" data-ver="${i.id}">${i.nombre}</button></h4>${i.detalle ? `<p>${i.detalle}</p>` : ''}</div>${precio(i)}${control(i.id)}</li>` }).join('')}</ul></section>`).join('');
 
-/* --- cinta roja: los productos de la carta (salen de menu.js), en loop --- */
+/* --- cinta roja: los platos de la carta (salen de menu.js, sin las secciones compactas), en loop --- */
 {
-  const platos = CARTA.flatMap(r => r.items.map(i => `<span>${nombreLargo({ ...i, rubro: r.nombre })}</span><i></i>`));
+  const platos = CARTA.filter(r => !r.compacta).flatMap(r => r.items.map(i => `<span>${nombreLargo({ ...i, rubro: r.nombre })}</span><i></i>`));
   const pista = $('.cinta-pista'); pista.innerHTML = platos.join('') + platos.join('');
   pista.style.animationDuration = platos.length * 5 + 's';
 }
