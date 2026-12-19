@@ -72,13 +72,13 @@ const precio = p => p.precio == null ? '<span class="precio sin">Consultar</span
 $('#rubros').innerHTML = CARTA.map(r => `<a href="#${r.id}">${r.nombre}</a>`).join('');
 $('#lista').innerHTML = CARTA.map(r => `<section class="rubro" id="${r.id}" aria-labelledby="t-${r.id}">
   <header class="rubro-titulo"><h3 id="t-${r.id}">${r.nombre}</h3><p>${r.frase || ''}</p></header>
-  <ul>${r.items.map(i => { const f = i.foto || r.foto; return `<li class="plato${r.compacta ? ' corto' : ''}" data-plato="${i.id}">
-    ${r.compacta ? '' : `<div class="plato-foto"><img src="${src(f)}" alt="" loading="lazy">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>`}
+  <ul>${r.items.map(i => { const f = i.foto; return `<li class="plato${f ? '' : ' corto'}" data-plato="${i.id}">
+    ${!f ? '' : `<div class="plato-foto"><img src="${src(f)}" alt="" loading="lazy">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>`}
     <div class="info"><h4><button type="button" data-ver="${i.id}">${i.nombre}</button></h4>${i.detalle ? `<p>${i.detalle}</p>` : ''}</div>${precio(i)}${control(i.id)}</li>` }).join('')}</ul></section>`).join('');
 
-/* --- cinta roja: los platos de la carta (salen de menu.js, sin las secciones compactas), en loop --- */
+/* --- cinta roja: los platos de la carta (salen de menu.js, sin las bebidas), en loop --- */
 {
-  const platos = CARTA.filter(r => !r.compacta).flatMap(r => r.items.map(i => `<span>${nombreLargo({ ...i, rubro: r.nombre })}</span><i></i>`));
+  const platos = CARTA.filter(r => !r.bebida).flatMap(r => r.items.map(i => `<span>${nombreLargo({ ...i, rubro: r.nombre })}</span><i></i>`));
   const pista = $('.cinta-pista'); pista.innerHTML = platos.join('') + platos.join('');
   pista.style.animationDuration = platos.length * 5 + 's';
 }
@@ -86,8 +86,8 @@ $('#lista').innerHTML = CARTA.map(r => `<section class="rubro" id="${r.id}" aria
 /* --- ficha del plato --- */
 const ficha = $('#ficha');
 function verPlato(id) {
-  const p = PLATOS[id], f = p.foto || CARTA.find(r => r.nombre === p.rubro).foto;
-  $('#ficha-cuerpo').innerHTML = `<div class="ficha-foto"><img src="${src(f)}" alt="">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>
+  const p = PLATOS[id], f = p.foto; $('#ficha-cuerpo').classList.toggle('sin-foto', !f);
+  $('#ficha-cuerpo').innerHTML = `${!f ? '' : `<div class="ficha-foto"><img src="${src(f)}" alt="">${ilustrativa(f) ? '<small>Foto ilustrativa</small>' : ''}</div>`}
     <div class="ficha-texto"><h2 id="ficha-nombre">${nombreLargo(p)}</h2>${p.detalle ? `<p>${p.detalle}</p>` : ''}${p.precio == null ? '<p class="ficha-nota">El precio te lo confirmamos por WhatsApp.</p>' : ''}<div class="ficha-pie">${precio(p)}${control(id)}</div></div>`;
   dibujar(); ficha.showModal();
 }
@@ -149,7 +149,7 @@ function avisar(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('
 function volar(id, desde) {
   const destino = $$('[data-abrir-pedido]').find(b => b.offsetParent || b.getClientRects().length); if (quieto || !destino) return;
   const a = desde.getBoundingClientRect(), b = destino.getBoundingClientRect(), p = PLATOS[id], n = document.createElement('div');
-  n.className = 'vuela'; const f = p.foto || CARTA.find(r => r.nombre === p.rubro).foto; n.style.cssText = `left:${a.right - 64}px;top:${a.top - 10}px;background-image:url("${src(f)}")`; document.body.append(n);
+  n.className = 'vuela'; const f = p.foto; n.style.cssText = `left:${a.right - 64}px;top:${a.top - 10}px` + (f ? `;background-image:url("${src(f)}")` : ''); document.body.append(n);
   const x = b.left + b.width / 2 - a.right + 32, y = b.top + b.height / 2 - a.top - 22;
   n.animate([{ transform: 'scale(.5)', opacity: 0 }, { transform: 'translateY(-26px) scale(1)', opacity: 1, offset: .25 }, { transform: `translate(${x}px,${y}px) scale(.2)`, opacity: .6 }], { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => n.remove();
 }
