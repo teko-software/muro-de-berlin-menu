@@ -2,7 +2,7 @@
    Cuando el bar tenga las suyas, guardalas en img/ y poné acá el nombre sin .webp. */
 /* CARTA Y DATOS DEL BAR. Para cambiar un precio, editá el número.
    precio: null  ->  la página muestra "Consultar".
-   compacta: true  ->  la sección se muestra sin fotos (bebidas y empanadas). */
+   compacta: true  ->  la sección se muestra sin fotos (entradas, empanadas y bebidas). */
 const BAR = {
   pedidos: '5493755500250',   // WhatsApp de pedidos
   reservas: '5493755222929',  // WhatsApp de reservas
@@ -30,7 +30,7 @@ const CARTA = [
     { id: 'pizza-desmechada', nombre: 'Carne desmechada', tipo: 'Pizzas de la casa', detalle: 'De la casa. Salsa filetto, mozzarella y carne desmechada', precio: 15000 },
     { id: 'pizza-desmechada-caballo', nombre: 'Carne desmechada a caballo', tipo: 'Pizzas de la casa', detalle: 'De la casa. Salsa filetto, mozzarella, carne desmechada y huevo frito', precio: 17000 }
   ]},
-  { id: 'entradas', nombre: 'Entradas', frase: 'Para picar entre todos', foto: 'https://images.unsplash.com/photo-1665117861973-fffa50c1afec?w=1000&q=75&auto=format&fit=crop', items: [
+  { id: 'entradas', nombre: 'Entradas', frase: 'Para picar entre todos', compacta: true, foto: 'https://images.unsplash.com/photo-1665117861973-fffa50c1afec?w=1000&q=75&auto=format&fit=crop', items: [
     { id: 'papas-fritas', nombre: 'Papas fritas clásicas', tipo: 'Papas fritas', detalle: 'Con sal y ketchup', precio: 4000, foto: 'https://images.unsplash.com/photo-1665117861973-fffa50c1afec?w=1000&q=75&auto=format&fit=crop' },
     { id: 'papas-cheddar', nombre: 'Papas con cheddar', tipo: 'Papas fritas', detalle: 'Papas fritas con sal, gratinadas con cheddar', precio: 5000, foto: 'https://images.unsplash.com/photo-1700835880456-2e5519fa54d6?w=1000&q=75&auto=format&fit=crop' },
     { id: 'papas-cheddar-bacon', nombre: 'Papas con cheddar y bacon', tipo: 'Papas fritas', detalle: 'Papas fritas con sal, gratinadas con cheddar y bacon', precio: 6500, foto: 'https://images.unsplash.com/photo-1700835880456-2e5519fa54d6?w=1000&q=75&auto=format&fit=crop' },
