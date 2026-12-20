@@ -84,7 +84,7 @@ h1{font-size:clamp(3.1rem,7vw,6.6rem);letter-spacing:-.025em;line-height:.94}
 .plato-foto,.ficha-foto{position:relative;overflow:hidden;background:#111}.plato-foto{grid-column:1/-1;aspect-ratio:1}
 .plato-foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
 img[src*=desm-real]{object-position:60% 92%!important}
-img[src*=torre]{object-position:66% 30%}img[src*=arandanos]{object-position:30% 10%}img[src*=vaso]{object-position:50% 35%}
+img[src*=torre]{object-position:66% 0}img[src*=arandanos]{object-position:30% 10%}img[src*=vaso]{object-position:50% 35%}
 .plato-foto small,.ficha-foto small{position:absolute;left:0;bottom:0;padding:4px 10px;background:#000;color:var(--gris);font:400 .85rem var(--dato)}
 .plato .info{grid-column:1/-1;padding:18px 18px 0}.plato h4{font:600 1.3rem/1.2 var(--titulo)}.plato h4 button{background:none;border:0;padding:0;font:inherit;text-align:left}
 .plato h4 button::after{content:"";position:absolute;inset:0}.plato h4 button:focus-visible{outline:0}.plato:has(h4 button:focus-visible){outline:3px solid var(--amarillo);outline-offset:3px}
