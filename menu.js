@@ -80,10 +80,10 @@ const CARTA = [
     { id: 'litro-miller', nombre: 'Miller de litro', tipo: 'Cervezas de litro', detalle: 'Botella de 1 litro', precio: 6500 },
     { id: 'litro-imperial', nombre: 'Imperial de litro', tipo: 'Cervezas de litro', detalle: 'Botella de 1 litro', precio: 6000 },
     { id: 'litro-amstel', nombre: 'Amstel de litro', tipo: 'Cervezas de litro', detalle: 'Botella de 1 litro', precio: 5300 },
-    { id: 'torre-heineken', nombre: 'Torre de Heineken', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 23000, foto: 'torre' },
-    { id: 'torre-miller', nombre: 'Torre de Miller', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 23000, foto: 'torre' },
-    { id: 'torre-imperial', nombre: 'Torre de Imperial', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 22000, foto: 'torre' },
-    { id: 'torre-amstel', nombre: 'Torre de Amstel', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 21000, foto: 'torre' }
+    { id: 'torre-heineken', nombre: 'Torre de Heineken', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 23000 },
+    { id: 'torre-miller', nombre: 'Torre de Miller', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 23000 },
+    { id: 'torre-imperial', nombre: 'Torre de Imperial', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 22000 },
+    { id: 'torre-amstel', nombre: 'Torre de Amstel', tipo: 'Torres', detalle: 'Torre de 4 litros para compartir', precio: 21000 }
   ]},
   { id: 'vinos', nombre: 'Vinos y whisky', frase: 'Para brindar', bebida: true, items: [
     { id: 'cordero-piel-lobo', nombre: 'Cordero con Piel de Lobo', tipo: 'Vinos y espumantes', detalle: '', precio: 8500 },
